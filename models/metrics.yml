@@ -1,0 +1,13 @@
+version: 2
+
+metrics:
+  - name: monthly_revenue
+    label: Monthly Revenue
+    model: ref('orders')
+    description: Total order amount per month
+    calculation_method: sum
+    expression: amount
+    timestamp: order_date
+    time_grains: [month, quarter, year]
+    dimensions:
+      - status
